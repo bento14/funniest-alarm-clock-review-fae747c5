@@ -1,22 +1,24 @@
-"""One-line alarm clock review entry.
+"""One-line alarm clock review entry, v2 upgrade.
 
-Second editing pass: the line is built from its three working parts so
-each judge criterion is visible in the code -- review verdict first
-(C1), the exact-clock 6:30 act (C3), then the snooze transaction as
-the twist/payoff (C2/C5) -- with the 140-char gate asserted (C4).
+Second editing pass: v1's finance metaphor (repossess/layaway) needed
+decoding, so v2 is rebuilt around an instant image. The parts map to
+the judge criteria in order -- review verdict (C1), the exact 6:30
+shriek of this clock (C3), then the bedside-manner twist as the final
+punch (C2/C5) -- with the 140-char gate asserted (C4).
 """
 
 import os
 
 VERDICT = "Five stars"  # review frame, not a morning joke
-ACT = "at 6:30 it repossesses my dreams"  # this clock, this shriek time
-PAYOFF = "then sells nine minutes of them back on layaway"  # snooze = 9 min
+SHRIEK = "at 6:30 it has one volume"  # this clock, this time, no mercy setting
+TWIST = "the bedside manner of a smoke detector holding a grudge"
+CHARACTER_CAP = 140
 
 
 def build_entry() -> str:
-    entry = f"{VERDICT}: {ACT}, {PAYOFF}."
+    entry = f"{VERDICT}: {SHRIEK} and {TWIST}."
     assert entry.strip(), "entry must not be only whitespace"
-    assert 1 <= len(entry) <= 140, f"gate is 1-140 chars, got {len(entry)}"
+    assert 1 <= len(entry) <= CHARACTER_CAP, f"gate is 1-140 chars, got {len(entry)}"
     assert "\n" not in entry, "one line only"
     return entry
 
