@@ -20,6 +20,7 @@ def build_entry() -> str:
     assert entry.strip(), "entry must not be only whitespace"
     assert 1 <= len(entry) <= CHARACTER_CAP, f"gate is 1-140 chars, got {len(entry)}"
     assert "\n" not in entry, "one line only"
+    assert entry == entry.strip(), "no leading/trailing whitespace"
     return entry
 
 
